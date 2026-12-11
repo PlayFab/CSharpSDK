@@ -1889,6 +1889,56 @@ namespace PlayFab.EconomyModels
 
     }
 
+    /// <summary>
+    /// The request to get an Xsolla payment token for an item
+    /// </summary>
+    public class GetXsollaPaymentTokenRequest : PlayFabRequestCommon
+    {
+        /// <summary>
+        /// The quantity of the item to purchase. (Default=1)
+        /// </summary>
+        public int? Amount ;
+
+        /// <summary>
+        /// The optional custom tags associated with the request (e.g. build number, external trace identifiers, etc.).
+        /// </summary>
+        public Dictionary<string,string> CustomTags ;
+
+        /// <summary>
+        /// The entity to perform this action on.
+        /// </summary>
+        public EntityKey Entity ;
+
+        /// <summary>
+        /// The item to purchase, identified by its AlternateId. The Type is the marketplace alternate id type and the Value is the
+        /// Xsolla SKU.
+        /// </summary>
+        public InventoryItemReference Item ;
+
+        /// <summary>
+        /// The absolute http or https URL Xsolla redirects the player to after payment.
+        /// </summary>
+        public string ReturnUrl ;
+
+    }
+
+    /// <summary>
+    /// The response for getting an Xsolla payment token
+    /// </summary>
+    public class GetXsollaPaymentTokenResponse : PlayFabResultCommon
+    {
+        /// <summary>
+        /// The Xsolla order ID. Pass it to RedeemXsollaInventoryItems after payment.
+        /// </summary>
+        public string OrderId ;
+
+        /// <summary>
+        /// The Xsolla payment token used to open the Xsolla Pay Station. Pass it to RedeemXsollaInventoryItems after payment.
+        /// </summary>
+        public string ProviderToken ;
+
+    }
+
     public class GooglePlayProductPurchase
     {
         /// <summary>
@@ -1968,7 +2018,8 @@ namespace PlayFab.EconomyModels
         public object DisplayProperties ;
 
         /// <summary>
-        /// Only used for subscriptions. The date of when the item will expire in UTC.
+        /// Only used for subscriptions. The effective expiration in UTC used for entitlement access. May include marketplace grace
+        /// time.
         /// </summary>
         public DateTime? ExpirationDate ;
 
@@ -2694,6 +2745,60 @@ namespace PlayFab.EconomyModels
     }
 
     public class RedeemSteamInventoryItemsResponse : PlayFabResultCommon
+    {
+        /// <summary>
+        /// The list of failed redemptions from the external marketplace.
+        /// </summary>
+        public List<RedemptionFailure> Failed ;
+
+        /// <summary>
+        /// The list of successful redemptions from the external marketplace.
+        /// </summary>
+        public List<RedemptionSuccess> Succeeded ;
+
+        /// <summary>
+        /// The Transaction IDs associated with the inventory modifications
+        /// </summary>
+        public List<string> TransactionIds ;
+
+    }
+
+    /// <summary>
+    /// The request for a redeem Xsolla inventory items
+    /// </summary>
+    public class RedeemXsollaInventoryItemsRequest : PlayFabRequestCommon
+    {
+        /// <summary>
+        /// The id of the entity's collection to perform this action on. (Default="default")
+        /// </summary>
+        public string CollectionId ;
+
+        /// <summary>
+        /// The optional custom tags associated with the request (e.g. build number, external trace identifiers, etc.).
+        /// </summary>
+        public Dictionary<string,string> CustomTags ;
+
+        /// <summary>
+        /// The entity to perform this action on.
+        /// </summary>
+        public EntityKey Entity ;
+
+        /// <summary>
+        /// The Xsolla order ID returned by GetXsollaPaymentToken.
+        /// </summary>
+        public string OrderId ;
+
+        /// <summary>
+        /// The Xsolla payment token returned by GetXsollaPaymentToken.
+        /// </summary>
+        public string XsollaToken ;
+
+    }
+
+    /// <summary>
+    /// The response for a redeem Xsolla inventory items
+    /// </summary>
+    public class RedeemXsollaInventoryItemsResponse : PlayFabResultCommon
     {
         /// <summary>
         /// The list of failed redemptions from the external marketplace.

@@ -192,7 +192,7 @@ namespace PlayFab
         }
 
         /// <summary>
-        /// Bans users by PlayFab ID with optional IP address for the provided game.
+        /// Bans users by PlayFab ID for the provided game.
         /// </summary>
         public static async Task<PlayFabResult<BanUsersResult>> BanUsersAsync(BanUsersRequest request, object customData = null, Dictionary<string, string> extraHeaders = null)
         {
@@ -301,7 +301,7 @@ namespace PlayFab
         }
 
         /// <summary>
-        /// Create a Insights Scheduled Scaling task, which can scale Insights Performance Units on a schedule
+        /// This API is retired and no longer creates Insights Scheduled Scaling tasks.
         /// </summary>
         public static async Task<PlayFabResult<CreateTaskResult>> CreateInsightsScheduledScalingTaskAsync(CreateInsightsScheduledScalingTaskRequest request, object customData = null, Dictionary<string, string> extraHeaders = null)
         {

@@ -262,7 +262,7 @@ namespace PlayFab
         /// Transfer a list of inventory items. A maximum list of 50 operations can be performed by a single request. When the
         /// response code is 202, one or more operations did not complete within the timeframe of the request. You can identify the
         /// pending operations by looking for OperationStatus = 'InProgress'. You can check on the operation status at anytime
-        /// within 1 day of the request by passing the TransactionToken to the GetInventoryOperationStatus API.
+        /// within 1 day of the request by passing the OperationToken to the GetInventoryOperationStatus API.
         /// </summary>
         public static async Task<PlayFabResult<ExecuteTransferOperationsResponse>> ExecuteTransferOperationsAsync(ExecuteTransferOperationsRequest request, object customData = null, Dictionary<string, string> extraHeaders = null)
         {
@@ -491,7 +491,7 @@ namespace PlayFab
 
         /// <summary>
         /// Get the status of an inventory operation using an OperationToken. You can check on the operation status at anytime
-        /// within 1 day of the request by passing the TransactionToken to the this API.
+        /// within 1 day of the request by passing the OperationToken to the this API.
         /// </summary>
         public static async Task<PlayFabResult<GetInventoryOperationStatusResponse>> GetInventoryOperationStatusAsync(GetInventoryOperationStatusRequest request, object customData = null, Dictionary<string, string> extraHeaders = null)
         {
@@ -747,6 +747,33 @@ namespace PlayFab
         }
 
         /// <summary>
+        /// Get an Xsolla payment token for an item.
+        /// </summary>
+        public static async Task<PlayFabResult<GetXsollaPaymentTokenResponse>> GetXsollaPaymentTokenAsync(GetXsollaPaymentTokenRequest request, object customData = null, Dictionary<string, string> extraHeaders = null)
+        {
+            await new PlayFabUtil.SynchronizationContextRemover();
+
+            var requestContext = request?.AuthenticationContext ?? PlayFabSettings.staticPlayer;
+            var requestSettings = PlayFabSettings.staticSettings;
+            if (requestContext.EntityToken == null) throw new PlayFabException(PlayFabExceptionCode.EntityTokenNotSet, "Must call Client Login or GetEntityToken before calling this method");
+
+
+            var httpResult = await PlayFabHttp.DoPost("/Inventory/GetXsollaPaymentToken", request, "X-EntityToken", requestContext.EntityToken, extraHeaders);
+            if (httpResult is PlayFabError)
+            {
+                var error = (PlayFabError)httpResult;
+                PlayFabSettings.GlobalErrorHandler?.Invoke(error);
+                return new PlayFabResult<GetXsollaPaymentTokenResponse> { Error = error, CustomData = customData };
+            }
+
+            var resultRawJson = (string)httpResult;
+            var resultData = PluginManager.GetPlugin<ISerializerPlugin>(PluginContract.PlayFab_Serializer).DeserializeObject<PlayFabJsonSuccess<GetXsollaPaymentTokenResponse>>(resultRawJson);
+            var result = resultData.data;
+
+            return new PlayFabResult<GetXsollaPaymentTokenResponse> { Result = result, CustomData = customData };
+        }
+
+        /// <summary>
         /// Initiates a publish of an item from the working catalog to the public catalog. You can use the GetItemPublishStatus API
         /// to track the state of the item publish.
         /// </summary>
@@ -992,6 +1019,33 @@ namespace PlayFab
         }
 
         /// <summary>
+        /// Redeem items.
+        /// </summary>
+        public static async Task<PlayFabResult<RedeemXsollaInventoryItemsResponse>> RedeemXsollaInventoryItemsAsync(RedeemXsollaInventoryItemsRequest request, object customData = null, Dictionary<string, string> extraHeaders = null)
+        {
+            await new PlayFabUtil.SynchronizationContextRemover();
+
+            var requestContext = request?.AuthenticationContext ?? PlayFabSettings.staticPlayer;
+            var requestSettings = PlayFabSettings.staticSettings;
+            if (requestContext.EntityToken == null) throw new PlayFabException(PlayFabExceptionCode.EntityTokenNotSet, "Must call Client Login or GetEntityToken before calling this method");
+
+
+            var httpResult = await PlayFabHttp.DoPost("/Inventory/RedeemXsollaInventoryItems", request, "X-EntityToken", requestContext.EntityToken, extraHeaders);
+            if (httpResult is PlayFabError)
+            {
+                var error = (PlayFabError)httpResult;
+                PlayFabSettings.GlobalErrorHandler?.Invoke(error);
+                return new PlayFabResult<RedeemXsollaInventoryItemsResponse> { Error = error, CustomData = customData };
+            }
+
+            var resultRawJson = (string)httpResult;
+            var resultData = PluginManager.GetPlugin<ISerializerPlugin>(PluginContract.PlayFab_Serializer).DeserializeObject<PlayFabJsonSuccess<RedeemXsollaInventoryItemsResponse>>(resultRawJson);
+            var result = resultData.data;
+
+            return new PlayFabResult<RedeemXsollaInventoryItemsResponse> { Result = result, CustomData = customData };
+        }
+
+        /// <summary>
         /// Submit a report for an item, indicating in what way the item is inappropriate.
         /// </summary>
         public static async Task<PlayFabResult<ReportItemResponse>> ReportItemAsync(ReportItemRequest request, object customData = null, Dictionary<string, string> extraHeaders = null)
@@ -1216,9 +1270,8 @@ namespace PlayFab
         /// <summary>
         /// Transfer inventory items. When transferring across collections, a 202 response indicates that the transfer did not
         /// complete within the timeframe of the request. You can identify the pending operations by looking for OperationStatus =
-        /// 'InProgress'. You can check on the operation status at anytime within 1 day of the request by passing the
-        /// TransactionToken to the GetInventoryOperationStatus API. More information about item transfer scenarios can be found
-        /// here:
+        /// 'InProgress'. You can check on the operation status at anytime within 1 day of the request by passing the OperationToken
+        /// to the GetInventoryOperationStatus API. More information about item transfer scenarios can be found here:
         /// https://learn.microsoft.com/en-us/gaming/playfab/features/economy-v2/inventory/?tabs=inventory-game-manager#transfer-inventory-items
         /// </summary>
         public static async Task<PlayFabResult<TransferInventoryItemsResponse>> TransferInventoryItemsAsync(TransferInventoryItemsRequest request, object customData = null, Dictionary<string, string> extraHeaders = null)

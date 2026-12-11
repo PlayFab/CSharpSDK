@@ -89,7 +89,7 @@ namespace PlayFab
             Dictionary<string, string> extraHeaders = null);
 
         /// <summary>
-        /// Create a matchmaking ticket as a client.
+        /// Create a player-style matchmaking ticket.
         /// </summary>
         Task<PlayFabResult<CreateMatchmakingTicketResult>> CreateMatchmakingTicketAsync(
             CreateMatchmakingTicketRequest request,

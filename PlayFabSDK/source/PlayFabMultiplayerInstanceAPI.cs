@@ -290,7 +290,7 @@ namespace PlayFab
         }
 
         /// <summary>
-        /// Create a matchmaking ticket as a client.
+        /// Create a player-style matchmaking ticket.
         /// </summary>
         public async Task<PlayFabResult<CreateMatchmakingTicketResult>> CreateMatchmakingTicketAsync(CreateMatchmakingTicketRequest request, object customData = null, Dictionary<string, string> extraHeaders = null)
         {

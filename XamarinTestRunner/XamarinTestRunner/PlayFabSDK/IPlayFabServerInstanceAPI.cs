@@ -95,7 +95,7 @@ namespace PlayFab
             Dictionary<string, string> extraHeaders = null);
 
         /// <summary>
-        /// Bans users by PlayFab ID with optional IP address for the provided game.
+        /// Bans users by PlayFab ID for the provided game.
         /// </summary>
         Task<PlayFabResult<BanUsersResult>> BanUsersAsync(
             BanUsersRequest request,
@@ -846,6 +846,14 @@ namespace PlayFab
         /// </summary>
         Task<PlayFabResult<ServerLoginResult>> LoginWithIOSDeviceIDAsync(
             LoginWithIOSDeviceIDRequest request,
+            object customData = null,
+            Dictionary<string, string> extraHeaders = null);
+
+        /// <summary>
+        /// Signs in the user with a Nintendo service account token from a trusted server, returning a session identifier.
+        /// </summary>
+        Task<PlayFabResult<ServerLoginResult>> LoginWithNintendoServiceAccountAsync(
+            LoginWithNintendoServiceAccountRequest request,
             object customData = null,
             Dictionary<string, string> extraHeaders = null);
 

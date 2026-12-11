@@ -89,7 +89,7 @@ namespace PlayFab
         /// Transfer a list of inventory items. A maximum list of 50 operations can be performed by a single request. When the
         /// response code is 202, one or more operations did not complete within the timeframe of the request. You can identify the
         /// pending operations by looking for OperationStatus = 'InProgress'. You can check on the operation status at anytime
-        /// within 1 day of the request by passing the TransactionToken to the GetInventoryOperationStatus API.
+        /// within 1 day of the request by passing the OperationToken to the GetInventoryOperationStatus API.
         /// </summary>
         Task<PlayFabResult<ExecuteTransferOperationsResponse>> ExecuteTransferOperationsAsync(
             ExecuteTransferOperationsRequest request,
@@ -166,7 +166,7 @@ namespace PlayFab
 
         /// <summary>
         /// Get the status of an inventory operation using an OperationToken. You can check on the operation status at anytime
-        /// within 1 day of the request by passing the TransactionToken to the this API.
+        /// within 1 day of the request by passing the OperationToken to the this API.
         /// </summary>
         Task<PlayFabResult<GetInventoryOperationStatusResponse>> GetInventoryOperationStatusAsync(
             GetInventoryOperationStatusRequest request,
@@ -251,6 +251,14 @@ namespace PlayFab
             Dictionary<string, string> extraHeaders = null);
 
         /// <summary>
+        /// Get an Xsolla payment token for an item.
+        /// </summary>
+        Task<PlayFabResult<GetXsollaPaymentTokenResponse>> GetXsollaPaymentTokenAsync(
+            GetXsollaPaymentTokenRequest request,
+            object customData = null,
+            Dictionary<string, string> extraHeaders = null);
+
+        /// <summary>
         /// Initiates a publish of an item from the working catalog to the public catalog. You can use the GetItemPublishStatus API
         /// to track the state of the item publish.
         /// </summary>
@@ -321,6 +329,14 @@ namespace PlayFab
         /// </summary>
         Task<PlayFabResult<RedeemSteamInventoryItemsResponse>> RedeemSteamInventoryItemsAsync(
             RedeemSteamInventoryItemsRequest request,
+            object customData = null,
+            Dictionary<string, string> extraHeaders = null);
+
+        /// <summary>
+        /// Redeem items.
+        /// </summary>
+        Task<PlayFabResult<RedeemXsollaInventoryItemsResponse>> RedeemXsollaInventoryItemsAsync(
+            RedeemXsollaInventoryItemsRequest request,
             object customData = null,
             Dictionary<string, string> extraHeaders = null);
 
@@ -397,9 +413,8 @@ namespace PlayFab
         /// <summary>
         /// Transfer inventory items. When transferring across collections, a 202 response indicates that the transfer did not
         /// complete within the timeframe of the request. You can identify the pending operations by looking for OperationStatus =
-        /// 'InProgress'. You can check on the operation status at anytime within 1 day of the request by passing the
-        /// TransactionToken to the GetInventoryOperationStatus API. More information about item transfer scenarios can be found
-        /// here:
+        /// 'InProgress'. You can check on the operation status at anytime within 1 day of the request by passing the OperationToken
+        /// to the GetInventoryOperationStatus API. More information about item transfer scenarios can be found here:
         /// https://learn.microsoft.com/en-us/gaming/playfab/features/economy-v2/inventory/?tabs=inventory-game-manager#transfer-inventory-items
         /// </summary>
         Task<PlayFabResult<TransferInventoryItemsResponse>> TransferInventoryItemsAsync(
